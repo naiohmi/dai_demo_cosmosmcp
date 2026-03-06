@@ -1,0 +1,76 @@
+Azure Active Directory B2C (Azure AD B2C) is a customer identity access management (CIAM) solution.
+It enables organizations to provide sign-up and sign-in experiences for customer-facing applications.
+
+Azure AD B2C supports multiple authentication methods:
+1. Local accounts with email/password
+2. Social identity providers (Google, Facebook, Apple, Microsoft)
+3. Enterprise identity providers via SAML or OpenID Connect
+4. Phone-based OTP authentication
+
+The authentication flow uses OAuth 2.0 and OpenID Connect protocols.
+When a user signs in, Azure AD B2C issues an ID token, access token, and refresh token.
+The refresh token can be used to obtain new access tokens without re-authentication.
+
+Token refresh works through the OAuth 2.0 refresh token grant type:
+1. Client sends refresh_token to the /token endpoint
+2. Azure AD B2C validates the refresh token
+3. If valid, a new access_token and refresh_token are issued
+4. The old refresh token is invalidated (token rotation)
+
+MSAL libraries (MSAL.js, MSAL Python, MSAL.NET) handle silent token refresh automatically via acquireTokenSilent().
+
+Custom Policies in Azure AD B2C
+Azure AD B2C custom policies (Identity Experience Framework) allow advanced customization of authentication flows.
+Custom policies are defined in XML files that describe:
+- Claims schemas (what data is exchanged)
+- Claims providers (how data is validated)
+- User journeys (the full authentication flow)
+- Technical profiles (individual authentication steps)
+
+A typical custom policy has the following structure:
+- TrustFrameworkBase.xml: Base policy with common definitions
+- TrustFrameworkExtensions.xml: Your extensions and customizations
+- SignUpOrSignIn.xml: The relying party policy that triggers the flow
+
+Custom policies can integrate with REST APIs to:
+- Validate user input during sign-up
+- Enrich tokens with additional claims
+- Perform fraud detection checks
+- Synchronize user data with external systems
+
+Azure AD B2C Tenant Configuration
+An Azure AD B2C tenant is a dedicated directory for managing customer identities.
+Key configuration elements include:
+- App registrations: Define your applications and their permissions
+- User flows: Pre-built authentication experiences (sign-up, sign-in, password reset)
+- Identity providers: Configure social and enterprise identity connections
+- API connectors: Call external APIs during authentication flows
+- Branding: Customize the look and feel of authentication pages
+
+Token Lifetime Configuration
+Azure AD B2C allows customization of token lifetimes:
+- Access tokens: Default 1 hour (configurable: 5 minutes to 24 hours)
+- Refresh tokens: Default 14 days (configurable: 1 day to 365 days)
+- ID tokens: Follow access token lifetime
+- Session tokens: Default 24 hours for sliding window
+
+Token lifetime policies can be configured per application or across the tenant.
+The rolling window feature extends the refresh token lifetime when used within the window.
+
+Multi-Factor Authentication (MFA)
+Azure AD B2C supports multiple MFA methods:
+- SMS-based one-time passwords (OTP)
+- Email-based OTP
+- TOTP authenticator apps (e.g., Microsoft Authenticator)
+- Phone call verification
+
+MFA can be configured as:
+- Always required: Every sign-in requires MFA
+- Conditional: Based on risk detection or user properties
+- Optional: User chooses to enable MFA
+
+Conditional Access policies can trigger MFA based on:
+- Sign-in risk level
+- Device compliance
+- User location (IP-based)
+- Application sensitivity

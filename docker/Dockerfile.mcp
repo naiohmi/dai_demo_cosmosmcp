@@ -1,0 +1,44 @@
+# GraphRAG Cosmos DB MCP Server
+FROM python:3.12-slim
+
+WORKDIR /app
+
+# Install system dependencies + Azure CLI (for DefaultAzureCredential in containers)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl ca-certificates gnupg lsb-release \
+    && curl -sL https://aka.ms/InstallAzureCLIDeb | bash \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install UV for fast package management
+RUN pip install uv
+
+# Copy everything needed for install
+COPY pyproject.toml ./
+COPY cosmos_mcp_server/ ./cosmos_mcp_server/
+COPY src/ ./src/
+
+# Install dependencies
+RUN uv pip install --system .
+
+# Create non-root user
+RUN useradd -m -u 1000 mcpuser
+
+# Azure CLI credentials dir
+ENV AZURE_CONFIG_DIR=/home/mcpuser/.azure
+
+USER mcpuser
+
+# Environment
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV MCP_SERVER_HOST=0.0.0.0
+ENV MCP_SERVER_PORT=9100
+
+EXPOSE 9100
+
+# Health check
+HEALTHCHECK --interval=15s --timeout=10s --retries=5 --start-period=10s \
+    CMD curl -sf http://localhost:9100/health || exit 1
+
+# Run MCP server
+CMD ["python", "-m", "cosmos_mcp_server"]

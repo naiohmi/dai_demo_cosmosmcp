@@ -1,0 +1,51 @@
+# GraphRAG Configuration for Cosmos DB
+# Reference: https://microsoft.github.io/graphrag/config/yaml/
+
+models:
+  default_chat_model:
+    type: azure_openai_chat
+    auth_type: azure_managed_identity
+    api_base: ${AZURE_OPENAI_ENDPOINT}
+    api_version: ${AZURE_OPENAI_API_VERSION}
+    deployment_name: ${AZURE_OPENAI_CHAT_DEPLOYMENT}
+    audience: https://cognitiveservices.azure.com/.default
+
+  default_embedding_model:
+    type: azure_openai_embedding
+    auth_type: azure_managed_identity
+    api_base: ${AZURE_OPENAI_ENDPOINT}
+    api_version: ${AZURE_OPENAI_API_VERSION}
+    deployment_name: ${AZURE_OPENAI_EMBEDDING_DEPLOYMENT}
+    audience: https://cognitiveservices.azure.com/.default
+
+input:
+  type: file
+  file_type: text
+  base_dir: input
+
+chunks:
+  size: 1200
+  overlap: 100
+
+storage:
+  type: cosmosdb
+  cosmosdb_account_url: ${COSMOS_ENDPOINT}
+  database_name: graphrag_demo
+  container_name: graphrag_output
+
+entity_extraction:
+  max_gleanings: 1
+
+community_reports:
+  max_length: 2000
+
+claim_extraction:
+  enabled: false
+
+embed_graph:
+  enabled: true
+
+snapshots:
+  graphml: false
+  embeddings: false
+  transient: false

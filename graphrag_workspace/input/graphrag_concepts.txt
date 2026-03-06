@@ -1,0 +1,79 @@
+GraphRAG (Graph Retrieval-Augmented Generation) is a structured approach to RAG that uses knowledge graphs.
+Unlike traditional RAG which retrieves flat text chunks, GraphRAG organizes information into entities, relationships, and communities.
+
+How GraphRAG Works
+The GraphRAG pipeline has two main phases:
+
+Phase 1: Indexing
+1. Document Chunking: Source documents are split into text units (chunks)
+2. Entity Extraction: LLM extracts entities (people, places, concepts, technologies) from each chunk
+3. Relationship Extraction: LLM identifies connections between entities
+4. Graph Construction: Entities and relationships form a knowledge graph
+5. Community Detection: Leiden algorithm groups related entities into communities
+6. Community Summarization: LLM generates summaries for each community at multiple hierarchy levels
+7. Embedding Generation: Vector embeddings are created for entities, text units, and community summaries
+
+Phase 2: Querying
+GraphRAG supports two query modes:
+
+Local Search:
+- Best for specific, entity-focused questions
+- Process: Query → Embed → Find similar entities → Gather related text units and relationships → Generate answer
+- Example: "What authentication methods does Azure AD B2C support?"
+- Returns: Focused answer with specific entity context
+
+Global Search:
+- Best for broad, thematic questions
+- Process: Query → Embed → Find relevant community summaries → Map-reduce across communities → Generate answer
+- Example: "What are the main security features across all Azure identity services?"
+- Returns: Comprehensive answer synthesizing multiple community perspectives
+
+GraphRAG vs Traditional RAG
+Traditional RAG limitations:
+- Flat retrieval misses connections between concepts
+- Struggles with questions requiring synthesis across multiple documents
+- No hierarchical understanding of information
+
+GraphRAG advantages:
+- Captures relationships between entities
+- Community summaries enable holistic answers
+- Multi-hop reasoning through graph traversal
+- Better handling of "what are all the..." type questions
+
+GraphRAG with Azure Cosmos DB
+Cosmos DB NoSQL API is an ideal store for GraphRAG because:
+- JSON documents naturally represent entities and relationships
+- DiskANN vector indexes enable fast similarity search
+- Serverless mode is cost-effective for development
+- Global distribution supports multi-region AI applications
+
+Storage mapping:
+- Entities → entities container (with description_embedding vector index)
+- Relationships → relationships container (indexed by source_entity_id)
+- Text Units → text_units container (with text_embedding vector index)
+- Community Reports → communities container (with full_content_embedding vector index)
+
+Microsoft GraphRAG Library (v3.0+)
+The official Microsoft GraphRAG library provides:
+- CLI tools for indexing (graphrag index) and querying (graphrag query)
+- Support for Azure OpenAI and other LLM providers
+- Built-in Cosmos DB storage backend
+- Configurable entity extraction prompts
+- Community detection using hierarchical Leiden algorithm
+- Prompt tuning for domain-specific entity extraction
+
+Configuration is via settings.yaml:
+- Models section: Configure LLM and embedding models
+- Input section: Define source document format and location
+- Storage section: Configure Cosmos DB connection
+- Entity extraction: Set max gleanings and extraction parameters
+- Community reports: Set max length and detail level
+
+Best Practices for GraphRAG
+1. Document Preparation: Clean and normalize text before indexing
+2. Prompt Tuning: Run graphrag prompt-tune to optimize entity extraction for your domain
+3. Chunk Size: 1000-1500 tokens per chunk balances context and specificity
+4. Embedding Model: Use text-embedding-3-large (3072 dims) for best quality
+5. Community Levels: Use 2-3 levels for most use cases
+6. Index Updates: Re-index when significant new content is added
+7. Query Strategy: Use local search for specific questions, global for broad themes

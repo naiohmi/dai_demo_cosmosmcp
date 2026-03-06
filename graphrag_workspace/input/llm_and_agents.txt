@@ -1,0 +1,25 @@
+Large Language Models and Prompt Engineering
+
+Large Language Models (LLMs) are neural networks trained on massive text datasets that can generate human-like text, answer questions, write code, and perform reasoning. Notable LLMs include GPT-4, GPT-5, Claude, Gemini, and Llama.
+
+Architecture:
+LLMs are based on the Transformer architecture, using self-attention mechanisms to process input tokens in parallel. Key components include multi-head attention, feed-forward networks, and positional encoding. Modern LLMs have billions of parameters and are trained on trillions of tokens.
+
+Prompt Engineering:
+Prompt engineering is the practice of designing effective prompts to get desired outputs from LLMs.
+
+Techniques:
+1. Zero-shot: Ask the model directly without examples.
+2. Few-shot: Provide examples in the prompt to guide the model.
+3. Chain-of-Thought (CoT): Ask the model to reason step by step.
+4. ReAct: Combine reasoning and action — the model thinks, then calls tools, then continues.
+5. System Prompts: Set the model's persona, constraints, and output format.
+
+AI Agents:
+AI Agents are systems that use LLMs as the reasoning engine, combined with tools (APIs, databases, search) and memory to autonomously accomplish tasks. Frameworks include LangGraph, AutoGen, CrewAI, and Semantic Kernel.
+
+Agent Components:
+- Planning: Decompose tasks into sub-tasks (e.g., SMART actions)
+- Memory: Short-term (conversation context) and long-term (knowledge graph)
+- Tools: External capabilities accessed via MCP, function calling, or APIs
+- Observation: Monitoring agent behavior via tracing (Langfuse, LangSmith)

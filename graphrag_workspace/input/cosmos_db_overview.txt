@@ -1,0 +1,82 @@
+Microsoft Cosmos DB is a globally distributed, multi-model database service designed for mission-critical applications.
+It provides turnkey global distribution across any number of Azure regions with guaranteed single-digit millisecond latency.
+
+Cosmos DB API Options
+Cosmos DB supports multiple APIs to interact with data:
+1. NoSQL API (formerly SQL API): Document-oriented, uses SQL-like query language
+2. MongoDB API: Wire protocol compatible with MongoDB drivers
+3. Cassandra API: CQL compatible for wide-column workloads
+4. Gremlin API: Graph database with Apache TinkerPop compatibility
+5. Table API: Key-value storage compatible with Azure Table Storage
+6. PostgreSQL API: Distributed PostgreSQL using Citus
+
+NoSQL API and Vector Search
+The NoSQL API supports vector search capabilities for AI workloads:
+- DiskANN vector indexing for high-performance similarity search
+- VectorDistance() function in SQL queries for cosine, dot product, and euclidean distance
+- Supports float32 embeddings up to 4096 dimensions
+- Integrated with Azure OpenAI for embedding generation
+
+Example vector search query:
+SELECT TOP 10
+    c.id, c.text,
+    VectorDistance(c.embedding, [0.1, 0.2, ...]) AS similarity
+FROM c
+ORDER BY VectorDistance(c.embedding, [0.1, 0.2, ...])
+
+Partitioning Strategy
+Cosmos DB uses partition keys to distribute data:
+- Logical partitions: All documents with the same partition key value
+- Physical partitions: Groups of logical partitions managed by Cosmos DB
+- Cross-partition queries: Need enable_cross_partition_query=True
+
+Best practices for partition keys:
+- Choose high-cardinality values (e.g., userId, tenantId)
+- Avoid hot partitions by distributing writes evenly
+- Keep partition sizes under 20 GB logical limit
+
+Consistency Levels
+Cosmos DB offers five consistency levels:
+1. Strong: Linearizable reads, highest consistency, higher latency
+2. Bounded Staleness: Reads lag by at most K versions or T time
+3. Session: Consistent within a client session (default and recommended)
+4. Consistent Prefix: Reads never see out-of-order writes
+5. Eventual: Lowest latency, no ordering guarantee
+
+For GraphRAG workloads, Session consistency is recommended because:
+- Agents read their own writes immediately
+- Cross-agent reads may be slightly delayed (acceptable)
+- Best balance of performance and consistency
+
+Request Units (RU) and Pricing
+Cosmos DB uses Request Units (RU) to measure throughput:
+- A single point read of a 1 KB document costs 1 RU
+- A simple query might cost 3-10 RUs
+- A vector search query costs approximately 10-50 RUs depending on index
+- Write operations cost approximately 5-10 RUs per KB
+
+Pricing models:
+- Provisioned throughput: Fixed RU/s allocation
+- Autoscale: Automatic scaling between min and max RU/s
+- Serverless: Pay-per-request, ideal for development and variable workloads
+
+Change Feed
+Cosmos DB Change Feed provides a log of all changes:
+- Ordered stream of documents as they're created or modified
+- Can be processed by Azure Functions, Stream Analytics, or custom code
+- Useful for real-time synchronization and event-driven architectures
+- Supports incremental processing with continuation tokens
+
+Integrated Cache
+Cosmos DB integrated cache is an in-memory cache:
+- Sits in front of the database for frequently accessed data
+- Reduces RU consumption for repeat reads
+- Supports dedicated gateway connection mode
+- Cache invalidation happens automatically on writes
+
+Global Distribution
+Cosmos DB supports multi-region deployments:
+- Active-active writes across multiple regions
+- Automatic failover with configurable priorities
+- Conflict resolution policies for multi-master scenarios
+- 99.999% availability SLA with multi-region configuration

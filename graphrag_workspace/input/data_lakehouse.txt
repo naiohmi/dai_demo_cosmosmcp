@@ -1,0 +1,21 @@
+Data Lakehouse Architecture
+
+A Data Lakehouse is a modern data architecture that combines the best features of data warehouses and data lakes. It provides the schema enforcement and ACID transactions of a data warehouse with the flexibility and low cost of a data lake.
+
+Core Components:
+1. Storage Layer: Uses open file formats (Parquet, Delta Lake, Apache Iceberg) stored on cloud object storage (Azure Data Lake Storage Gen2, Amazon S3).
+2. Metadata Layer: Delta Lake or Apache Iceberg provides schema enforcement, time travel, and ACID transactions on top of the storage layer.
+3. Compute Layer: Engines like Apache Spark, Databricks, Trino/Presto, and Azure Synapse can query data directly from the lakehouse.
+4. Data Governance: Unity Catalog (Databricks), Apache Atlas, or Purview provide cataloging, lineage, and access control.
+
+Key Patterns:
+- Bronze/Silver/Gold (Medallion Architecture): Raw data landing (Bronze), cleaned/transformed data (Silver), aggregated business-ready data (Gold).
+- ETL vs ELT: Lakehouse favors ELT where data is loaded first and transformed in-place using Spark or SQL.
+- Schema Evolution: Delta Lake supports adding, removing, and renaming columns without rewriting data.
+
+Azure Implementation:
+- Azure Data Lake Storage Gen2 for storage
+- Azure Databricks or Azure Synapse for compute
+- Delta Lake as the table format
+- Azure Purview for data governance and cataloging
+- Azure Data Factory for data ingestion pipelines

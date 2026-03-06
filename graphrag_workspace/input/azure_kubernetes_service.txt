@@ -1,0 +1,17 @@
+Azure Kubernetes Service (AKS)
+
+Azure Kubernetes Service (AKS) is a managed Kubernetes container orchestration service provided by Microsoft Azure. AKS simplifies deploying, managing, and scaling containerized applications using Kubernetes.
+
+Key Features:
+1. Managed Control Plane: Azure manages the Kubernetes master nodes, including upgrades, patching, and scaling. Users only pay for and manage worker nodes.
+2. Integration with Azure Services: AKS integrates with Azure Active Directory for authentication, Azure Monitor for observability, Azure Container Registry for image storage, and Azure Policy for governance.
+3. Auto-scaling: AKS supports cluster autoscaler (node-level) and Horizontal Pod Autoscaler (pod-level) for dynamic workload management.
+4. Networking: AKS supports Azure CNI and kubenet networking. It integrates with Azure Load Balancer and Application Gateway for ingress.
+
+Use Cases:
+- Microservices architecture deployment
+- CI/CD pipelines with containerized workloads
+- Machine learning model serving at scale
+- Event-driven applications with KEDA (Kubernetes Event-Driven Autoscaling)
+
+AKS uses Virtual Machine Scale Sets (VMSS) for node pools and supports both Linux and Windows containers. It provides built-in support for Helm charts, service mesh (Istio, Linkerd), and GitOps with Flux.
